@@ -1,13 +1,14 @@
 # WordBase — Handoff Document
 
 > 项目交接文档 · 生成日期：2026-08-03
+> 2026-12-01 复核：分支 `dev` 与远端同步（`origin/dev..HEAD` = 0、`origin/main..HEAD` = 0）；最新提交 `b35328d`（11-28，记录 CI runner pin 与 PR #126 合并）
 
 ---
 
 ## 待办登记（标准）
 
 > 本段是本产品唯一活跃待办入口；详细背景见下方原有章节。
-> 最近同步：2026-11-27
+> 最近同步：2026-12-01
 
 <!-- tier:todos v1 -->
 | id | title | status | priority | owner | next | evidence | updated |
