@@ -1,4 +1,4 @@
-# WordBase — Handoff Document
+# Handoff — word-base
 
 > 项目交接文档 · 生成日期：2026-08-03
 > 2026-12-01 复核：分支 `dev` 与远端同步（`origin/dev..HEAD` = 0、`origin/main..HEAD` = 0）；最新提交 `b35328d`（11-28，记录 CI runner pin 与 PR #126 合并）
@@ -8,18 +8,33 @@
 ## 待办登记（标准）
 
 > 本段是本产品唯一活跃待办入口；详细背景见下方原有章节。
-> 最近同步：2026-12-01
+> 最近同步：2026-12-03
 
 <!-- tier:todos v1 -->
 | id | title | status | priority | owner | next | evidence | updated |
 |---|---|---|---|---|---|---|---|
-| WB-01 | Tauri 签名密钥 | blocked | p1 | owner | 生成签名密钥对并配置 3 个 GitHub Secrets | `handoff.md` §15 | 2026-08-03 |
-| WB-02 | Expo OTA 配置 | blocked | p1 | owner | 注册 Expo、绑定项目、配置 `EXPO_TOKEN` | `handoff.md` §15 | 2026-08-03 |
-| WB-03 | Supabase 迁移 019/020 | blocked | p1 | owner | 执行练习配额与 AI 调用配额 SQL | `handoff.md` §15 | 2026-08-03 |
-| WB-04 | 桌面端 updater 修复 | closed | p1 | self | capabilities 补 `updater:default`/`process:default`；apply 调 install、绝对 URL、后台检查、错误上抛此前已落地 | `handoff.md` §15 | 2026-11-27 |
-| WB-05 | 移动端完善 | open | p2 | self | 真机测试、EAS project ID、release keystore、口语降级 | `handoff.md` §15 | 2026-08-03 |
-| WB-06 | 功能改进 | open | p2 | self | 练习中心联调、缓存优化、关于页版本号 | `handoff.md` §15 | 2026-08-03 |
+| WB-01 | Tauri 签名密钥 | planned | p3 | owner | 发版批次启动时生成签名密钥对并配置 3 个 GitHub Secrets；当前不挡本地/Web 自用 | `handoff.md` §15 | 2026-12-03 |
+| WB-02 | Expo OTA 配置 | planned | p3 | owner | 发版批次启动时注册 Expo、绑定项目、配置 `EXPO_TOKEN` | `handoff.md` §15 | 2026-12-03 |
+| WB-03 | Supabase 迁移 019/020 | planned | p3 | owner | 发布前执行练习配额与 AI 调用配额 SQL | `handoff.md` §15 | 2026-12-03 |
+| WB-04 | 桌面端 updater 修复 | done | p1 | self | capabilities 补 `updater:default`/`process:default`；apply 调 install、绝对 URL、后台检查、错误上抛此前已落地 | `handoff.md` §15 | 2026-12-03 |
+| WB-05 | 移动端完善 | planned | p3 | self | 真机测试、EAS project ID、release keystore、口语降级；按发布批次拆 | `handoff.md` §15 | 2026-12-03 |
+| WB-06 | 功能改进 | planned | p3 | self | 练习中心联调、缓存优化、关于页版本号；按需 | `handoff.md` §15 | 2026-12-03 |
 <!-- /tier:todos -->
+
+## 当前状态
+
+Tier 2 桌面端；`dev` 与远端同步，当前 5 项 planned、1 项 done。
+
+
+## 文档地图
+
+- 文档入口：`docs/README.md`。
+- 待办入口：本文件 `## 待办登记（标准）`。
+
+## 归档惯例
+
+- 最近 5 条变更保留在本文件；更早记录滚入 `docs/handoff-archive-YYYY-MM-DD.md`。
+- 归档文件冻结只读，不再追加新决策。
 
 ## 1. 项目概述
 
@@ -527,7 +542,9 @@ npm run dev
 
 ## 15. 待办 / 下一步
 
-### 🔴 发版阻塞项
+### 🔴 发版阻塞项（2026-12-03 归档为 planned / prod）
+
+> 以下三项只挡 Tauri/Expo/生产配额发布，不挡本地 Web/桌面自用；当前无发布批次，统一降为 `planned p3`，发版时再启用。
 
 - [ ] **Tauri 签名密钥**：生成签名密钥对，配置 3 个 GitHub Secrets（详见 `.trae/TODO.md`）
 - [ ] **Expo OTA 配置**：注册 Expo 账号、绑定项目、配置 `EXPO_TOKEN`（详见 `.trae/TODO.md`）
