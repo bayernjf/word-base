@@ -291,3 +291,9 @@ Cloudflare Pages (word-base.pages.dev)        ← CDN + 静态前端 + API 代�
 - 不要在 shared 里直接 import Tauri/Expo/Next 专有模块
 - 不要创建假的占位图片文件（12字节 "placeholder" 文本），必须用真实 PNG
 - 不要直接在 dev/main 分支上提交，用 feature/fix 分支
+
+## 全局文档与 Git 规范
+
+- Git 分支、提交、PR：遵循 [`bayjf/docs/GIT-CONVENTION.md`](../bayjf/docs/GIT-CONVENTION.md)。
+- 文档目录、命名、handoff 与归档：遵循 [`bayjf/docs/DOC-CONVENTION.md`](../bayjf/docs/DOC-CONVENTION.md)。
+- 本仓文档入口：[`docs/README.md`](docs/README.md)。

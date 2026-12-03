@@ -1,4 +1,4 @@
-# WordBase — Handoff Document
+# Handoff — word-base
 
 > 项目交接文档 · 生成日期：2026-08-03
 > 2026-12-01 复核：分支 `dev` 与远端同步（`origin/dev..HEAD` = 0、`origin/main..HEAD` = 0）；最新提交 `b35328d`（11-28，记录 CI runner pin 与 PR #126 合并）
@@ -20,6 +20,21 @@
 | WB-05 | 移动端完善 | planned | p3 | self | 真机测试、EAS project ID、release keystore、口语降级；按发布批次拆 | `handoff.md` §15 | 2026-12-03 |
 | WB-06 | 功能改进 | planned | p3 | self | 练习中心联调、缓存优化、关于页版本号；按需 | `handoff.md` §15 | 2026-12-03 |
 <!-- /tier:todos -->
+
+## 当前状态
+
+Tier 2 桌面端；`dev` 与远端同步，当前 5 项 planned、1 项 done。
+
+
+## 文档地图
+
+- 文档入口：`docs/README.md`。
+- 待办入口：本文件 `## 待办登记（标准）`。
+
+## 归档惯例
+
+- 最近 5 条变更保留在本文件；更早记录滚入 `docs/handoff-archive-YYYY-MM-DD.md`。
+- 归档文件冻结只读，不再追加新决策。
 
 ## 1. 项目概述
 
