@@ -114,20 +114,7 @@ rm -rf apps/mobile/android apps/mobile/ios   # 清 Expo prebuild 产物
 
 ### Commit Message 格式
 
-```
-<type>(<scope>): <一句话总结>
-
-[可选 body：列出关键改动点]
-```
-
-**type**：`feat` / `fix` / `refactor` / `chore` / `docs` / `test` / `perf` / `style`
-**scope**：`web` / `desktop` / `mobile` / `api` / `shared` / `ci` / 具体模块名
-
-示例：
-```
-feat(desktop): add auto-update via tauri-plugin-updater
-fix(mobile): handle expo-notifications permission denial on Android 13
-```
+完整规则见 `../bayjf/docs/GIT-CONVENTION.md` §2（远程兜底 [GitHub](https://github.com/bayernjf/bayjf/blob/dev/docs/GIT-CONVENTION.md)）；本仓 scope：`web` / `desktop` / `mobile` / `api` / `shared` / `ci` / 具体模块名。
 
 ### 通用约定
 
@@ -143,70 +130,11 @@ fix(mobile): handle expo-notifications permission denial on Android 13
 
 ## Git 工作流
 
-### 分支
-
-| 分支 | 用途 |
-|------|------|
-| `main` | 生产，**必须手动 PR review 合并** |
-| `dev` | 开发集成，AI 可自动合并 |
-| `feature/<描述>` / `fix/<描述>` / `chore/<描述>` | 功能/修复分支 |
-
-### 三条指令（开发者说以下话时执行）
-
-#### 1. 「提交代码」——仅 commit + push 当前分支，不合并
-
-1. `git status` 检查
-2. 分析改动，生成符合规范的 commit message
-3. `git add -A && git commit`
-4. `git push origin <当前分支>`
-
-#### 2. 「提交代码并合并到 dev」——全自动（默认日常流程）
-
-1. **先验证**：跑 tsc（四端）+ 对应端的 build + vitest（有测试改动时），**失败则停止并报告错误**
-2. `git add -A && git commit`（规范 message）+ `git push origin <当前分支>`
-3. `git fetch origin dev`
-4. 冲突预检：`git merge --no-commit --no-ff origin/dev`
-   - 有冲突 → `git merge --abort`，输出冲突文件列表，**停止，不自动解决**
-   - 无冲突 → `git merge --abort` 继续
-5. 收集未合入 dev 的 commits，生成 PR 标题和描述（用下方模板）
-6. `gh pr create --base dev --head <当前分支>` 创建 PR
-7. `git checkout dev && git pull origin dev && git merge --no-ff <当前分支> && git push origin dev`
-8. 输出 PR 链接 + merge 结果，`git checkout <原分支>`
-
-#### 3. 「创建 PR」——仅建 PR 不合并（核心/安全/大改动留 review）
-
-1. 同上步骤 1（验证）+ 步骤 2（提交推送）
-2. `gh pr create` 后**停止**，不执行本地 merge
-3. 输出 PR 链接等待手动 review
-
-### PR 模板
-
-```markdown
-## 改动摘要
-- ...
-
-## 影响范围
-- [ ] Web / [ ] Desktop / [ ] Mobile / [ ] API / [ ] Shared / [ ] CI/CD
-
-## 验证
-- [x] tsc 通过
-- [x] 构建通过
-- [x] 单测通过
-- [ ] 手动测试
-
-Closes #<issue号>
-```
-
-### 冲突规则
-
-- **禁止 AI 自动解决冲突**，报告文件列表和冲突类型，等待开发者处理
-- 开发者说「继续合并」后从冲突检查步骤继续
+Git 分支、提交与 PR 规则统一遵循 `../bayjf/docs/GIT-CONVENTION.md`（远程兜底 [GitHub](https://github.com/bayernjf/bayjf/blob/dev/docs/GIT-CONVENTION.md)）。
 
 ### 发布到 main
 
 **不自动**。必须手动从 `dev` 提 PR 到 `main`，review 后合并，打 `vX.Y.Z` tag 触发 CI Release。
-
----
 
 ## CI/CD
 
@@ -277,7 +205,6 @@ Cloudflare Pages (word-base.pages.dev)        ← CDN + 静态前端 + API 代�
 | `apps/desktop/vite.config.ts` | Vite 别名/HMR/fs.allow 配置 |
 | `scripts/set-version.cjs` | CI 版本注入脚本（snapshot → `0.0.0-dev`） |
 | `package.json` → `overrides` | npm overrides 强制统一 Expo SDK 版本 |
-| `PULL_REQUEST_WORKFLOW.md` | Git 工作流详细文档 |
 
 ---
 
@@ -290,7 +217,6 @@ Cloudflare Pages (word-base.pages.dev)        ← CDN + 静态前端 + API 代�
 - 不要往 capabilities 里加超出必要的权限（shell spawn 只允许 say/powershell）
 - 不要在 shared 里直接 import Tauri/Expo/Next 专有模块
 - 不要创建假的占位图片文件（12字节 "placeholder" 文本），必须用真实 PNG
-- 不要直接在 dev/main 分支上提交，用 feature/fix 分支
 
 ## 全局文档与 Git 规范
 
