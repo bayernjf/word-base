@@ -205,7 +205,6 @@ Cloudflare Pages (word-base.pages.dev)        ← CDN + 静态前端 + API 代�
 | `apps/desktop/vite.config.ts` | Vite 别名/HMR/fs.allow 配置 |
 | `scripts/set-version.cjs` | CI 版本注入脚本（snapshot → `0.0.0-dev`） |
 | `package.json` → `overrides` | npm overrides 强制统一 Expo SDK 版本 |
-| `PULL_REQUEST_WORKFLOW.md` | Git 工作流详细文档 |
 
 ---
 
